@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08111f" />
+  <title>LIFE SYSTEM</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="icon.svg" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">LIFE SYSTEM</p>
+        <h1 id="playerTitle">Level 1</h1>
+        <p class="subtitle">Real Life RPG</p>
+      </div>
+    </header>
+    <section class="card">
+      <div class="row">
+        <div><div class="label">XP</div><strong id="xpText">0 / 500</strong></div>
+        <div><div class="label">רצף</div><strong id="streakText">0 ימים</strong></div>
+        <div><div class="label">Coins</div><strong id="coinsText">0</strong></div>
+      </div>
+      <div class="progress"><div id="xpBar"></div></div>
+    </section>
+    <nav class="tabs">
+      <button class="tab active" data-tab="home">בית</button>
+      <button class="tab" data-tab="quests">משימות</button>
+      <button class="tab" data-tab="stats">סטאטים</button>
+      <button class="tab" data-tab="bosses">בוסים</button>
+      <button class="tab" data-tab="journal">יומן</button>
+    </nav>
+    <main>
+      <section id="home" class="panel active">
+        <div class="card glow">
+          <div class="label">Main Quest</div>
+          <h2 id="mainQuestTitle">לימוד 90 דקות</h2>
+          <p id="mainQuestReward">+120 XP</p>
+          <button id="completeMain" class="primary">סיימתי משימה ראשית</button>
+        </div>
+        <div class="grid two">
+          <div class="card metric"><span>השלמה יומית</span><strong id="completionText">0%</strong></div>
+          <div class="card metric"><span>מומנטום</span><strong id="momentumText">נמוך</strong></div>
+        </div>
+      </section>
+      <section id="quests" class="panel">
+        <div class="section-title"><h2>Daily Quests</h2><button id="newDayBtn" class="ghost">יום חדש</button></div>
+        <div id="questsList"></div>
+      </section>
+      <section id="stats" class="panel"><h2>Stats</h2><div id="statsList"></div></section>
+      <section id="bosses" class="panel"><h2>Bosses</h2><div id="bossesList"></div></section>
+      <section id="journal" class="panel">
+        <h2>יומן יומי</h2>
+        <div class="card form">
+          <label>מצב רוח 1-10<input id="mood" type="number" min="1" max="10" /></label>
+          <label>אנרגיה 1-10<input id="energy" type="number" min="1" max="10" /></label>
+          <label>ניצחון יומי<textarea id="win"></textarea></label>
+          <label>לקח<textarea id="lesson"></textarea></label>
+          <label>מטרה למחר<textarea id="tomorrow"></textarea></label>
+          <button id="saveJournal" class="primary">שמור יומן +25 XP</button>
+        </div>
+        <div id="journalHistory"></div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
